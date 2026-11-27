@@ -2,7 +2,7 @@
  * @Author: lzw
  * @Date: 2021-05-28 16:24:40
  * @LastEditors: renxia
- * @LastEditTime: 2024-06-18 11:25:13
+ * @LastEditTime: 2026-11-27 09:20:13
  * @Description:
  */
 
@@ -73,7 +73,11 @@ export async function initServer(c?: SSConfig): Promise<Express> {
     );
   }
 
-  const onListen = () => {
+  const onListen = (err?: Error) => {
+    if (err) {
+      logger.error(err.message || err);
+      return;
+    }
     logger.log(color.green(`ROOT DIR : `.padStart(15, ' ')), color.greenBright(rootDir));
     logger.log(color.green(`Local/Host : `.padStart(15, ' ')), color.cyanBright(url));
     logger.log(color.green(`Network[IP] : `.padStart(15, ' ')), color.cyanBright(ipUrl));
